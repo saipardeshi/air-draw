@@ -12,9 +12,11 @@ function createLandmarker(vision, delegate) {
     baseOptions: { modelAssetPath: MODEL_URL, delegate },
     runningMode: 'VIDEO',
     numHands: 1,
-    minHandDetectionConfidence: 0.7,
-    minHandPresenceConfidence: 0.7,
-    minTrackingConfidence: 0.7,
+    // 0.5 (MediaPipe's default) holds on to the hand better than 0.7 did,
+    // mainly when it is far from the camera or blurred by fast movement.
+    minHandDetectionConfidence: 0.5,
+    minHandPresenceConfidence: 0.5,
+    minTrackingConfidence: 0.5,
   })
 }
 
